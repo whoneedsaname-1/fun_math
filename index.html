@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Math Adventure! | כיף עם חשבון</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Grade Selection Screen -->
+    <div id="grade-screen" class="start-screen">
+        <h1>בחר כיתה</h1>
+        <p>איזו כיתה אתם?</p>
+        <div class="difficulty-buttons">
+            <button class="diff-btn" data-grade="1">כיתה א'</button>
+            <button class="diff-btn" data-grade="2">כיתה ב'</button>
+            <button class="diff-btn" data-grade="3">כיתה ג'</button>
+            <button class="diff-btn" data-grade="4">כיתה ד'</button>
+            <button class="diff-btn" data-grade="5">כיתה ה'</button>
+            <button class="diff-btn" data-grade="6">כיתה ו'</button>
+        </div>
+    </div>
+    <!-- Start Screen (Difficulty/Lives Selection) -->
+    <div id="start-screen" class="start-screen hidden">
+        <h1>כמה לבבות?</h1>
+        <p>בחר את רמת הקושי:</p>
+        <div class="difficulty-buttons">
+            <button class="diff-btn-lives" data-lives="3">⭐⭐⭐<br>קשה (3)</button>
+            <button class="diff-btn-lives" data-lives="4">⭐⭐⭐⭐<br>בינוני (4)</button>
+            <button class="diff-btn-lives" data-lives="5">⭐⭐⭐⭐⭐<br>קל (5)</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="game-container" class="game-container hidden">
+        <header>
+            <h1>Fun Math!</h1>
+            <div class="header-info">
+                <div class="score-board">
+                    <span id="score-label">ניקוד:</span>
+                    <span id="score-value">0</span>
+                </div>
+                <div id="lives-container" class="lives-container">
+                    <!-- Hearts will be injected here -->
+                </div>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <div class="question-card">
+                <!-- dir="ltr" explicitly set here for the equation -->
+                <div id="question-text" class="question" dir="ltr">? + ?</div>
+                <div id="hint-container" class="hint-container hidden"></div>
+                <button id="hint-btn" class="hint-btn">💡 רמז</button>
+            </div>
+
+            <div id="options-grid" class="options-grid">
+                <!-- Options will be generated here -->
+            </div>
+
+            <div id="feedback" class="feedback hidden">
+                <span id="feedback-text"></span>
+            </div>
+
+            <div id="win-message" class="win-message hidden">
+                <h2>וואו כל הכבוד! 🎉<br>איזה כיף זה לחשב!</h2>
+            </div>
+
+            <div id="game-over-message" class="win-message hidden">
+                <h2>נגמרו הלבבות 💔<br>לא נורא, נסה שוב!</h2>
+            </div>
+        </main>
+
+        <footer>
+            <button id="restart-btn" class="secondary-btn">חזרה לתפריט 🏠</button>
+        </footer>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
